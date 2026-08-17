@@ -1,0 +1,20 @@
+{
+  "_说明": "手动录入用量的模板。字段: input_cache_hit=输入缓存命中 tokens, input_cache_miss=输入缓存未命中 tokens, output=输出 tokens。hourly 为可选按时段(北京时间 0-23 时)细分，用于新价格峰谷精确计算。actual_cost 为可选平台实际扣费(用于校验)。currency 取值 CNY 或 USD。模型名支持别名: flash->deepseek-v4-flash, pro->deepseek-v4-pro, deepseek-chat->deepseek-v4-flash, deepseek-reasoner->deepseek-v4-pro。计算时可用 --model flash 只算某个模型，--split 逐模型分别计算后再合并；也可以直接把平台「用量」页导出的 usage_data_*.zip 传给 --usage。",
+  "currency": "CNY",
+  "models": {
+    "deepseek-v4-flash": {
+      "input_cache_hit": 0,
+      "input_cache_miss": 0,
+      "output": 0
+    },
+    "deepseek-v4-pro": {
+      "input_cache_hit": 0,
+      "input_cache_miss": 0,
+      "output": 0,
+      "hourly": {
+        "9":  { "input_cache_hit": 0, "input_cache_miss": 0, "output": 0 },
+        "22": { "input_cache_hit": 0, "input_cache_miss": 0, "output": 0 }
+      }
+    }
+  }
+}

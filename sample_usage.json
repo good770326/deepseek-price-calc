@@ -1,0 +1,39 @@
+{
+  "_说明": "演示数据（数字均为虚构）：models 段演示别名（deepseek-chat 会并入 deepseek-v4-flash）与 actual_cost；daily 段供 build_web.py 生成演示网页。",
+  "currency": "CNY",
+  "models": {
+    "deepseek-v4-flash": {
+      "input_cache_hit": 350000000,
+      "input_cache_miss": 120000000,
+      "output": 55000000,
+      "actual_cost": 237.0
+    },
+    "deepseek-chat": {
+      "input_cache_hit": 5000000,
+      "input_cache_miss": 1000000,
+      "output": 500000
+    },
+    "deepseek-v4-pro": {
+      "input_cache_hit": 5000000,
+      "input_cache_miss": 2000000,
+      "output": 800000,
+      "actual_cost": 10.925
+    }
+  },
+  "daily": {
+    "2026-06-05": {
+      "deepseek-v4-flash": { "input_cache_hit": 200000000, "input_cache_miss": 60000000, "output": 30000000, "cost": 124.0 },
+      "deepseek-v4-pro": { "input_cache_hit": 3000000, "input_cache_miss": 1200000, "output": 500000, "cost": 6.675 }
+    },
+    "2026-07-08": {
+      "deepseek-v4-flash": { "input_cache_hit": 100000000, "input_cache_miss": 40000000, "output": 15000000, "cost": 72.0 },
+      "deepseek-v4-pro": { "input_cache_hit": 2000000, "input_cache_miss": 800000, "output": 300000, "cost": 4.25 }
+    },
+    "2026-08-12": {
+      "deepseek-v4-flash": { "input_cache_hit": 50000000, "input_cache_miss": 20000000, "output": 10000000, "cost": 41.0 }
+    },
+    "2026-08-15": {
+      "deepseek-chat": { "input_cache_hit": 5000000, "input_cache_miss": 1000000, "output": 500000, "cost": 2.1 }
+    }
+  }
+}

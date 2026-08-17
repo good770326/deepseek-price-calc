@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 虚拟环境
+.venv/
+venv/
+
+# 密钥：平台 API Key / 会话令牌（切勿提交）
+secrets.json
+
+# 个人用量数据与生成物（开源发布前请确认这些文件不包含在你的提交里）
+usage.json
+usage_aug.json
+usage_combined.json
+usage_202*.json
+fetched_daily.json
+*.zip
+calculator.html
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store

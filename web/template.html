@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek 调价前后计算器</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="web/style.css">
+<script type="application/json" id="appData">__APP_DATA__</script>
+</head>
+<body>
+<script>
+/* 换肤记忆：在内容渲染前恢复上次选择的主题 */
+try {
+  var t = localStorage.getItem("ds_theme");
+  if (["neo", "aurora", "paper", "scifi", "qinglv", "mist"].indexOf(t) < 0) t = "neo";
+  document.body.dataset.theme = t;
+} catch (e) { document.body.dataset.theme = "neo"; }
+</script>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="emoji">🧮</span> DeepSeek 调价前后计算器</h1>
+      <p class="subtitle" id="metaLine"></p>
+    </div>
+    <div class="header-right">
+      <span class="badge" id="badge"><span class="dot"></span><span id="badgeText">2026-08-17 起 · 峰谷计价</span></span>
+      <button class="theme-btn" id="themeBtn" title="切换主题"><span class="tb-icon">🎨</span> 换肤</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="presets" id="presets">
+      <button data-preset="all" class="active">全部</button>
+      <button data-preset="jun">6月</button>
+      <button data-preset="jul">7月</button>
+      <button data-preset="aug">8月</button>
+      <button data-preset="last7">近7天</button>
+      <button data-preset="last14">近14天</button>
+    </div>
+    <div class="mode-toggle" id="modeToggle" title="空白天是否保留在时间轴上：逐天=含无调用日（折线断开）；有数据天=仅实际有调用的天">
+      <button data-mode="daily" class="active">逐天</button>
+      <button data-mode="data">有数据天</button>
+    </div>
+    <div class="model-toggle" id="modelToggle" title="模型筛选：全部 = 各模型合并计算；也可只统计单个模型"></div>
+    <span class="rangelabel" id="rangeLabel">–</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">原价 · 现行价格</div><div class="value" id="sumOld">–</div></div>
+    <div class="stat green"><div class="label">新价 · 全低谷</div><div class="value" id="sumOff">–</div></div>
+    <div class="stat rose"><div class="label">新价 · 全高峰</div><div class="value" id="sumPeak">–</div></div>
+    <div class="stat amber"><div class="label">涨价倍数 · 低谷 ~ 高峰</div><div class="value" id="sumMult">–</div></div>
+  </div>
+  <p class="subline" id="subLine">–</p>
+
+  <div class="chartbox">
+    <div id="chart"></div>
+  </div>
+  <p class="hint">
+    拖动图表下方<b>滑窗</b>或点击预设按钮选择日期范围，上方合计实时联动；<b>鼠标悬停</b>折线可查看当天各模型用量、命中率与三种计费。
+    <b>「逐天」</b>模式保留无调用日在时间轴上（折线落至 0、以小圆点标记，悬停显示"当天无调用"），<b>「有数据天」</b>模式只显示实际有调用的天；
+    <b>「全部 / Flash / Pro」</b>切换模型范围：全部为合并计算，单选某个模型则只统计该模型。
+    线条图例：
+    <span class="swatch" id="swOld" style="background:#a3aec9"></span>原价
+    <span class="swatch" id="swOff" style="background:#3fa88b"></span>新价·全低谷
+    <span class="swatch" id="swPeak" style="background:#ef7d90"></span>新价·全高峰
+  </p>
+</div>
+
+<!-- 换肤弹窗 -->
+<div class="modal-backdrop" id="themeModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h2>🎨 选择主题</h2>
+      <button class="modal-close" id="modalClose" title="关闭">✕</button>
+    </div>
+    <div class="theme-grid" id="themeGrid"></div>
+    <p class="modal-note">点击主题卡片立即切换，选择会自动记忆，下次打开保持。</p>
+  </div>
+</div>
+
+<script src="web/echarts.min.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

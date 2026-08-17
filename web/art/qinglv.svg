@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9cbdc"/>
+      <stop offset="1" stop-color="#8fb9cd"/>
+    </linearGradient>
+    <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f9cb8"/>
+      <stop offset="1" stop-color="#5484a3"/>
+    </linearGradient>
+    <linearGradient id="gNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d7a96"/>
+      <stop offset="1" stop-color="#2a6280"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 金日 -->
+  <circle cx="1252" cy="148" r="42" fill="#d9a441" opacity="0.9"/>
+  <circle cx="1252" cy="148" r="54" fill="none" stroke="#d9a441" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- 飞鸟 -->
+  <g fill="none" stroke="#4a4232" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+    <path d="M316 214 q9 -11 18 0 q9 -11 18 0"/>
+    <path d="M452 178 q8 -10 16 0 q8 -10 16 0"/>
+    <path d="M226 300 q7 -9 14 0 q7 -9 14 0"/>
+    <path d="M560 250 q8 -10 16 0 q8 -10 16 0"/>
+  </g>
+
+  <!-- 远山（雾青） -->
+  <path fill="url(#gFar)" opacity="0.85"
+        d="M0 610 L110 545 L230 600 L360 515 L490 592 L620 530 L760 598 L900 528 L1040 600 L1170 545 L1300 602 L1440 552 L1600 605 L1600 900 L0 900 Z"/>
+
+  <!-- 雾霭一 -->
+  <path fill="#ffffff" opacity="0.24"
+        d="M0 652 C 200 622 400 682 600 650 C 800 620 1000 680 1200 650 C 1400 620 1500 660 1600 640 L1600 716 L0 716 Z"/>
+
+  <!-- 中山（石青） -->
+  <path fill="url(#gMid)"
+        d="M0 742 L170 668 L330 735 L500 650 L670 740 L840 662 L1010 742 L1180 668 L1350 742 L1520 688 L1600 730 L1600 900 L0 900 Z"/>
+
+  <!-- 雾霭二 -->
+  <path fill="#ffffff" opacity="0.2"
+        d="M0 792 C 220 762 420 822 640 790 C 840 762 1040 822 1240 792 C 1380 770 1500 800 1600 782 L1600 846 L0 846 Z"/>
+
+  <!-- 近山（黛青） -->
+  <path fill="url(#gNear)"
+        d="M0 900 L0 826 L200 760 L390 838 L580 768 L780 846 L980 778 L1180 850 L1380 792 L1600 832 L1600 900 Z"/>
+</svg>
